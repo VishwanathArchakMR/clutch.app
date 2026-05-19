@@ -1,0 +1,331 @@
+CLUTCH - FITNESS MANAGEMENT SYSTEM
+Backend Project Structure
+============================================================
+
+DIRECTORY STRUCTURE:
+============================================================
+
+clutch-backend/
+│
+├── src/
+│   ├── config/
+│   │   ├── database.js              # MySQL connection pool
+│   │   ├── environment.js           # Environment variables
+│   │   └── constants.js             # App constants
+│   │
+│   ├── middleware/
+│   │   ├── auth.js                  # JWT authentication
+│   │   ├── errorHandler.js          # Global error handling
+│   │   ├── validation.js            # Request validation
+│   │   └── corsConfig.js            # CORS setup
+│   │
+│   ├── models/
+│   │   ├── User.js                  # User model & queries
+│   │   ├── Goal.js                  # Goals model
+│   │   ├── Exercise.js              # Exercises model
+│   │   ├── Workout.js               # Workouts model
+│   │   ├── DietPlan.js              # Diet plans model
+│   │   ├── Progress.js              # Progress tracking
+│   │   ├── WorkoutHistory.js        # Workout history
+│   │   ├── Recommendation.js        # Recommendations
+│   │   └── Analytics.js             # Analytics queries
+│   │
+│   ├── controllers/
+│   │   ├── authController.js        # Auth endpoints
+│   │   ├── userController.js        # User management
+│   │   ├── goalController.js        # Goal management
+│   │   ├── exerciseController.js    # Exercise management
+│   │   ├── workoutController.js     # Workout management
+│   │   ├── dietController.js        # Diet plan management
+│   │   ├── progressController.js    # Progress tracking
+│   │   ├── recommendationController.js # Recommendations
+│   │   └── analyticsController.js   # Analytics endpoint
+│   │
+│   ├── routes/
+│   │   ├── auth.js                  # Auth routes
+│   │   ├── users.js                 # User routes
+│   │   ├── goals.js                 # Goal routes
+│   │   ├── exercises.js             # Exercise routes
+│   │   ├── workouts.js              # Workout routes
+│   │   ├── diets.js                 # Diet routes
+│   │   ├── progress.js              # Progress routes
+│   │   ├── recommendations.js       # Recommendation routes
+│   │   ├── analytics.js             # Analytics routes
+│   │   └── index.js                 # Route aggregator
+│   │
+│   ├── utils/
+│   │   ├── jwt.js                   # JWT utilities
+│   │   ├── validation.js            # Validation helpers
+│   │   ├── errorResponse.js         # Error response formatter
+│   │   └── logger.js                # Logging utility
+│   │
+│   ├── services/
+│   │   ├── authService.js           # Auth business logic
+│   │   ├── recommendationService.js # Recommendation logic
+│   │   ├── analyticsService.js      # Analytics service
+│   │   └── emailService.js          # Email notifications
+│   │
+│   └── app.js                       # Express app setup
+│
+├── tests/
+│   ├── unit/
+│   │   └── models.test.js
+│   └── integration/
+│       └── api.test.js
+│
+├── .env                             # Environment variables
+├── .env.example                     # Example env file
+├── .gitignore                       # Git ignore rules
+├── package.json                     # Dependencies
+├── server.js                        # Server entry point
+└── README.md                        # Documentation
+
+============================================================
+KEY TECHNOLOGIES:
+============================================================
+
+Backend:
+- Node.js v18+
+- Express.js v4
+- MySQL2/Promise
+- JWT (jsonwebtoken)
+- bcryptjs
+- dotenv
+- cors
+- express-validator
+- axios (for external APIs)
+
+Development:
+- Nodemon (auto-restart)
+- Jest (testing)
+- Supertest (API testing)
+
+============================================================
+ENVIRONMENT VARIABLES (.env):
+============================================================
+
+# Server
+PORT=5000
+NODE_ENV=development
+
+# Database
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=password
+DB_NAME=clutch_fitness
+DB_PORT=3306
+DB_POOL_LIMIT=10
+
+# JWT
+JWT_SECRET=your_super_secret_jwt_key_change_in_production
+JWT_EXPIRE=24h
+JWT_REFRESH_SECRET=your_refresh_secret_key
+JWT_REFRESH_EXPIRE=7d
+
+# Admin
+ADMIN_DEFAULT_EMAIL=admin@clutch.com
+ADMIN_DEFAULT_PASSWORD=SecurePassword123
+
+# API
+API_BASE_URL=http://localhost:5000
+CORS_ORIGIN=http://localhost:3000
+
+# Email (Optional)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your_email@gmail.com
+SMTP_PASSWORD=your_password
+
+# Logging
+LOG_LEVEL=info
+LOG_FILE=logs/app.log
+
+============================================================
+API ENDPOINT STRUCTURE:
+============================================================
+
+Authentication:
+POST   /api/auth/register          # Register new user
+POST   /api/auth/login             # Login user
+POST   /api/auth/logout            # Logout
+POST   /api/auth/refresh           # Refresh JWT token
+POST   /api/auth/forgot-password   # Request password reset
+
+Users:
+GET    /api/users/profile          # Get user profile
+PUT    /api/users/profile          # Update user profile
+GET    /api/users/stats            # Get user statistics
+GET    /api/users/:id              # Get user by ID (admin)
+PUT    /api/users/:id              # Update user (admin)
+
+Goals:
+GET    /api/goals                  # List all goals
+POST   /api/goals                  # Create custom goal
+GET    /api/goals/:id              # Get goal details
+GET    /api/user-goals             # Get user's goals
+POST   /api/user-goals             # Add goal to user
+PUT    /api/user-goals/:id         # Update user goal
+DELETE /api/user-goals/:id         # Remove user goal
+
+Exercises:
+GET    /api/exercises              # List all exercises
+GET    /api/exercises/:id          # Get exercise details
+GET    /api/exercises/muscle/:group # Get by muscle group
+POST   /api/exercises              # Create exercise (admin)
+PUT    /api/exercises/:id          # Update exercise (admin)
+
+Workouts:
+GET    /api/workouts              # List all workouts
+GET    /api/workouts/:id          # Get workout details
+POST   /api/workouts              # Create workout
+PUT    /api/workouts/:id          # Update workout
+DELETE /api/workouts/:id          # Delete workout
+GET    /api/workouts/:id/exercises # Get workout exercises
+
+Diet Plans:
+GET    /api/diets                  # List diet plans
+GET    /api/diets/:id              # Get diet plan
+POST   /api/diets                  # Create diet plan
+PUT    /api/diets/:id              # Update diet plan
+
+Progress:
+GET    /api/progress               # Get user progress
+POST   /api/progress               # Log progress
+GET    /api/progress/summary       # Get progress summary
+GET    /api/progress/analytics     # Get progress analytics
+
+Workout History:
+GET    /api/history                # Get workout history
+POST   /api/history                # Log completed workout
+PUT    /api/history/:id            # Update history entry
+GET    /api/history/stats          # Get history stats
+
+Recommendations:
+GET    /api/recommendations        # Get user recommendations
+GET    /api/recommendations/:id    # Get recommendation details
+POST   /api/recommendations/:id/accept # Accept recommendation
+POST   /api/recommendations/:id/view   # Mark as viewed
+
+Analytics:
+GET    /api/analytics/dashboard    # Dashboard data
+GET    /api/analytics/progress     # Progress analytics
+GET    /api/analytics/workouts     # Workout analytics
+GET    /api/analytics/exercises    # Exercise analytics
+GET    /api/analytics/leaderboard  # Leaderboard
+
+Admin:
+GET    /api/admin/dashboard        # Admin dashboard
+GET    /api/admin/users            # List all users
+GET    /api/admin/analytics        # System analytics
+POST   /api/admin/exercises        # Create exercises
+GET    /api/admin/reports          # System reports
+
+============================================================
+DATABASE OPERATIONS:
+============================================================
+
+Connection Pool:
+- Min: 2 connections
+- Max: 10 connections
+- Timeout: 30 seconds
+- Idle Timeout: 60 seconds
+
+Query Patterns:
+- Use parameterized queries (prevent SQL injection)
+- Connection pooling for performance
+- Transaction support for critical operations
+- Prepared statements for stored procedures
+- Caching layer for frequently accessed data
+
+Error Handling:
+- Try-catch for all database operations
+- Proper error codes and messages
+- Logging of all errors
+- User-friendly error responses
+
+============================================================
+SECURITY FEATURES:
+============================================================
+
+Authentication:
+- JWT token-based authentication
+- Refresh token rotation
+- Password hashing with bcryptjs (salt rounds: 10)
+- Rate limiting on auth endpoints
+
+Authorization:
+- Role-based access control (User, Admin)
+- Middleware for protected routes
+- Token expiration and validation
+
+Data Protection:
+- Input validation and sanitization
+- CORS configuration
+- HTTPS in production
+- SQL injection prevention (parameterized queries)
+- XSS protection headers
+
+Password Security:
+- Minimum 8 characters
+- Requires uppercase, lowercase, numbers
+- No password in responses
+- Secure password reset flow
+
+============================================================
+PERFORMANCE OPTIMIZATION:
+============================================================
+
+Database:
+- Indexing on frequently queried columns
+- Connection pooling
+- Query optimization
+- Lazy loading for relations
+- Caching strategy
+
+API:
+- Response compression
+- Pagination for list endpoints
+- Field filtering
+- Request timeout handling
+
+Monitoring:
+- Request logging
+- Error logging
+- Performance metrics
+- Database query monitoring
+
+============================================================
+TESTING STRATEGY:
+============================================================
+
+Unit Tests:
+- Models and services
+- Utility functions
+- Validation logic
+
+Integration Tests:
+- API endpoints
+- Database operations
+- Authentication flow
+
+Load Testing:
+- API performance
+- Database capacity
+- Concurrent users
+
+============================================================
+DEPLOYMENT CHECKLIST:
+============================================================
+
+- Environment variables configured
+- Database migrations run
+- SSL certificates installed
+- Admin account created
+- Backup strategy in place
+- Monitoring configured
+- Rate limiting enabled
+- CORS properly configured
+- Logging configured
+- Error handling in place
+
+============================================================

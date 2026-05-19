@@ -1,0 +1,534 @@
+{
+  "info": {
+    "name": "CLUTCH Phase 4 API Endpoints",
+    "description": "Complete API testing collection for CLUTCH fitness platform (19 endpoints)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "User Profile & Onboarding",
+      "description": "User profile management and onboarding endpoints",
+      "item": [
+        {
+          "name": "1. Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/profile",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "profile"]
+            },
+            "description": "Get user's complete profile with all fields"
+          }
+        },
+        {
+          "name": "2. Update User Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"height\": 175,\n  \"weight\": 75.5,\n  \"age\": 28,\n  \"gender\": \"Male\",\n  \"fitness_level\": \"Intermediate\",\n  \"workout_frequency_per_week\": 4,\n  \"body_condition\": \"Moderately Active\",\n  \"target_body_type\": \"Athletic\",\n  \"workout_preference\": \"Gym\",\n  \"available_workout_time\": 60,\n  \"expected_timeline_weeks\": 12,\n  \"body_fat_percentage\": 18.5\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/profile",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "profile"]
+            },
+            "description": "Update user profile (height, weight, preferences, etc.)"
+          }
+        },
+        {
+          "name": "3. Get Onboarding Progress",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/onboarding/progress",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "onboarding", "progress"]
+            },
+            "description": "Get which onboarding steps user has completed"
+          }
+        },
+        {
+          "name": "4. Update Onboarding Step",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"height\": 175,\n  \"weight\": 75.5,\n  \"body_fat_percentage\": 18.5\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/onboarding/step_2",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "onboarding", "step_2"]
+            },
+            "description": "Mark an onboarding step as complete (steps: step_1 through step_6)"
+          }
+        },
+        {
+          "name": "5. Get Profile Completion Percentage",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/profile/completion",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "profile", "completion"]
+            },
+            "description": "Get user's profile completion percentage (0-100)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Recommendations",
+      "description": "Personalized workout and diet recommendations",
+      "item": [
+        {
+          "name": "6. Get Recommended Workouts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/recommendations/workouts?limit=6",
+              "host": ["{{base_url}}"],
+              "path": ["recommendations", "workouts"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "6"
+                }
+              ]
+            },
+            "description": "Get personalized workout recommendations"
+          }
+        },
+        {
+          "name": "7. Get Recommended Diets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/recommendations/diets?limit=5",
+              "host": ["{{base_url}}"],
+              "path": ["recommendations", "diets"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Get personalized diet recommendations"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Progress & Analytics",
+      "description": "Daily progress logging and analytics tracking",
+      "item": [
+        {
+          "name": "8. Log Daily Progress",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"weight\": 75.5,\n  \"body_fat_percentage\": 18.5,\n  \"water_intake_liters\": 3.5,\n  \"calories_consumed\": 2000,\n  \"calories_burned\": 500,\n  \"workouts_completed\": 2,\n  \"diet_plans_completed\": 1,\n  \"mood\": \"Great\",\n  \"energy_level\": 8,\n  \"sleep_hours\": 8.0,\n  \"notes\": \"Great workout today\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/progress/daily-log",
+              "host": ["{{base_url}}"],
+              "path": ["progress", "daily-log"]
+            },
+            "description": "Log daily tracking data (weight, calories, workouts, etc.)"
+          }
+        },
+        {
+          "name": "9. Get Progress Analytics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/progress/analytics",
+              "host": ["{{base_url}}"],
+              "path": ["progress", "analytics"]
+            },
+            "description": "Get 7-day, 30-day, 90-day analytics"
+          }
+        },
+        {
+          "name": "10. Get Goal Progress",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/progress/goal-progress",
+              "host": ["{{base_url}}"],
+              "path": ["progress", "goal-progress"]
+            },
+            "description": "Get progress towards user's fitness goal (0-100%)"
+          }
+        },
+        {
+          "name": "11. Get Weight Trend",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/progress/weight-trend?days=30",
+              "host": ["{{base_url}}"],
+              "path": ["progress", "weight-trend"],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "30"
+                }
+              ]
+            },
+            "description": "Get weight data for charting trends"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "description": "User notifications management",
+      "item": [
+        {
+          "name": "12. Get Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications?limit=10&unread_only=false",
+              "host": ["{{base_url}}"],
+              "path": ["notifications"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "unread_only",
+                  "value": "false"
+                }
+              ]
+            },
+            "description": "Get user's notifications"
+          }
+        },
+        {
+          "name": "13. Mark Notification as Read",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications/42/read",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", "42", "read"]
+            },
+            "description": "Mark a notification as read"
+          }
+        },
+        {
+          "name": "14. Delete Notification",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications/42",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", "42"]
+            },
+            "description": "Delete a notification"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Operations",
+      "description": "Admin-only endpoints for content management",
+      "item": [
+        {
+          "name": "15. Upload Exercise Video",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "video",
+                  "type": "file",
+                  "src": "path/to/video.mp4"
+                },
+                {
+                  "key": "thumbnail",
+                  "type": "file",
+                  "src": "path/to/thumbnail.jpg"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/exercises/42/upload-video",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "exercises", "42", "upload-video"]
+            },
+            "description": "Upload MP4 video to Cloudinary and save URL"
+          }
+        },
+        {
+          "name": "16. Create Meal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"meal_name\": \"Grilled Chicken Salad\",\n  \"meal_type\": \"Lunch\",\n  \"description\": \"Healthy chicken salad with vegetables\",\n  \"calories\": 450,\n  \"protein_grams\": 42,\n  \"carbs_grams\": 32,\n  \"fats_grams\": 14,\n  \"ingredients\": \"Chicken, Mixed Greens, Vegetables, Olive Oil\",\n  \"prep_time_minutes\": 15,\n  \"difficulty\": \"Easy\",\n  \"cuisine_type\": \"Western\",\n  \"is_vegetarian\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/meals",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "meals"]
+            },
+            "description": "Create new meal in database"
+          }
+        },
+        {
+          "name": "17. Create Diet Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"goal_id\": 1,\n  \"diet_name\": \"Custom Muscle Gain\",\n  \"description\": \"High calorie muscle building plan\",\n  \"daily_calories\": 3000,\n  \"protein_grams\": 200,\n  \"carbs_grams\": 350,\n  \"fats_grams\": 80,\n  \"meal_count\": 5,\n  \"difficulty\": \"Medium\",\n  \"diet_type\": \"Muscle Gain\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/diet-plans",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "diet-plans"]
+            },
+            "description": "Create new diet plan"
+          }
+        },
+        {
+          "name": "18. Create Workout Type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type_name\": \"Custom Split\",\n  \"description\": \"Custom workout split type\",\n  \"icon_name\": \"dumbbell\",\n  \"color_code\": \"#FF6B6B\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/workout-types",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "workout-types"]
+            },
+            "description": "Create new workout type/category"
+          }
+        },
+        {
+          "name": "19. Get Admin Activity Log",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/activity-log?limit=50&entity_type=Workout",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "activity-log"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50"
+                },
+                {
+                  "key": "entity_type",
+                  "value": "Workout"
+                }
+              ]
+            },
+            "description": "View all admin changes"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "auth_token",
+      "value": "your_user_jwt_token_here",
+      "type": "string"
+    },
+    {
+      "key": "admin_token",
+      "value": "your_admin_jwt_token_here",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}
