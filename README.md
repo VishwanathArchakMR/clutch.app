@@ -1,3 +1,9 @@
+<div align="center">
+
+[![Portfolio](https://img.shields.io/badge/VAMR-ENGINEERING%20PORTFOLIO-0b1528?style=for-the-badge&logo=github&logoColor=55e7d3)](https://github.com/VishwanathArchakMR) [![Project atlas](https://img.shields.io/badge/EXPLORE-PROJECT%20ATLAS-38516c?style=for-the-badge)](https://github.com/VishwanathArchakMR/VishwanathArchakMR/blob/main/PROJECTS.md)
+
+</div>
+
 # CLUTCH - Fitness Management & Workout Recommendation System
 
 A professional, database-driven fitness management platform with intelligent workout and diet recommendations powered by advanced SQL logic.
